@@ -1,0 +1,54 @@
+# Copy to terraform.tfvars (gitignored). Replace every placeholder.
+# Do not commit a production organization ID.
+
+aws_region = "us-east-1"
+
+create_organization = false
+organization_id      = "o-exampleorgid"
+organization_root_id = "r-exampleroot"
+
+create_organizational_units      = true
+create_suspended_ou              = true
+attach_service_control_policies  = true
+allowed_regions                  = ["us-east-1", "sa-east-1"]
+
+# Leave false until mailboxes are real. @example.com is rejected on apply.
+vend_accounts = false
+
+member_accounts = {
+  shared = {
+    name    = "shared-services"
+    email   = "aws-lab-shared@example.com"
+    ou      = "security"
+    purpose = "identity-and-tooling"
+  }
+  dev = {
+    name    = "workload-dev"
+    email   = "aws-lab-dev@example.com"
+    ou      = "workloads"
+    purpose = "development"
+  }
+  hml = {
+    name    = "workload-hml"
+    email   = "aws-lab-hml@example.com"
+    ou      = "workloads"
+    purpose = "homologation"
+  }
+  prod = {
+    name    = "workload-prod"
+    email   = "aws-lab-prod@example.com"
+    ou      = "workloads"
+    purpose = "production"
+  }
+}
+
+create_organization_trail      = false
+cloudtrail_name                = "org-management-events"
+cloudtrail_bucket_name         = "example-org-trail-111111111111"
+cloudtrail_log_retention_days  = 90
+cloudtrail_bucket_force_destroy = false
+
+tags = {
+  Project   = "aws-org-landing-zone"
+  ManagedBy = "terraform"
+}

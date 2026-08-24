@@ -1,0 +1,40 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyUnapprovedRegions",
+      "Effect": "Deny",
+      "NotAction": [
+        "iam:*",
+        "sts:*",
+        "organizations:*",
+        "account:*",
+        "budgets:*",
+        "ce:*",
+        "cur:*",
+        "billing:*",
+        "billingconductor:*",
+        "freetier:*",
+        "invoicing:*",
+        "payments:*",
+        "consolidatedbilling:*",
+        "tax:*",
+        "support:*",
+        "supportplans:*",
+        "trustedadvisor:*",
+        "health:*",
+        "cloudfront:*",
+        "route53:*",
+        "route53domains:*",
+        "wafv2:*",
+        "shield:*"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringNotEquals": {
+          "aws:RequestedRegion": ${allowed_regions}
+        }
+      }
+    }
+  ]
+}

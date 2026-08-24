@@ -1,0 +1,16 @@
+# Remote state for an Organization stack is as sensitive as the org chart.
+# Keep it in the management account, encrypted, with a tight bucket policy.
+# Local state is acceptable only for a disposable lab you will throw away.
+#
+# Copy to backend.tf and replace the placeholders. Do not commit real bucket names
+# that identify a production organization.
+
+terraform {
+  backend "s3" {
+    bucket       = "YOUR_ORG_STATE_BUCKET"
+    key          = "org/landing-zone/terraform.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true
+  }
+}
